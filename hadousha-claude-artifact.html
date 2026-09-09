@@ -1,0 +1,855 @@
+<title>حبيبتي هدووووشه ❤️</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0f0716;
+    --night-2: #1a0d24;
+    --velvet: #6b1d3f;
+    --rose: #e2467a;
+    --rose-soft: #ff8fb1;
+    --peach: #ffb98a;
+    --gold: #efc77c;
+    --lilac: #b58cff;
+    --mint: #7ee8c6;
+    --ink: #fbeef3;
+    --muted: #b89bb0;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+  /* This page deliberately commits to its own romantic night theme in both host themes. */
+  html { color-scheme: dark; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(60% 40% at 15% 10%, rgba(226, 70, 122, 0.22), transparent 70%),
+      radial-gradient(45% 35% at 85% 20%, rgba(181, 140, 255, 0.18), transparent 70%),
+      radial-gradient(50% 40% at 50% 100%, rgba(255, 185, 138, 0.14), transparent 70%),
+      linear-gradient(180deg, var(--night-2), var(--night));
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Cairo", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  * { box-sizing: border-box; }
+  button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
+  input, textarea { font-family: inherit; color: var(--ink); }
+  input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .font-display { font-family: "Aref Ruqaa", "Cairo", serif; }
+  .glow-title { text-shadow: 0 0 24px rgba(226, 70, 122, 0.55), 0 0 60px rgba(181, 140, 255, 0.25); }
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .muted { color: var(--muted); }
+
+  /* ---------- app frames ---------- */
+  #app { height: 100dvh; display: flex; flex-direction: column; }
+  .screen { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; }
+
+  /* ---------- floating hearts ---------- */
+  .hearts { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+  .heart {
+    position: absolute; bottom: -40px;
+    animation: rise linear infinite; opacity: 0; will-change: transform, opacity;
+    filter: drop-shadow(0 0 6px rgba(226, 70, 122, 0.5));
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+    10%  { opacity: 0.55; }
+    90%  { opacity: 0.25; }
+    100% { transform: translateY(-110vh) rotate(25deg) scale(1.15); opacity: 0; }
+  }
+  @keyframes pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .pop { animation: pop 0.22s ease-out both; }
+  @keyframes pulse-dot { 0%,100% { box-shadow: 0 0 0 0 rgba(126, 232, 198, 0.6);} 70% { box-shadow: 0 0 0 8px rgba(126,232,198,0);} }
+  .online-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: var(--mint); animation: pulse-dot 2s infinite; }
+  @keyframes typing-anim { 0%, 60%, 100% { transform: translateY(0); opacity: .4 } 30% { transform: translateY(-4px); opacity: 1 } }
+  .typing-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--lilac); animation: typing-anim 1.2s infinite; }
+  .typing-dot:nth-child(2) { animation-delay: .15s } .typing-dot:nth-child(3) { animation-delay: .3s }
+  @keyframes beat { 0%,100% { transform: scale(1);} 50% { transform: scale(1.18);} }
+  .beat { display: inline-block; animation: beat 1.4s ease-in-out infinite; }
+
+  .scroll-soft { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.15) transparent; }
+  .scroll-soft::-webkit-scrollbar { width: 6px }
+  .scroll-soft::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 8px }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heart, .beat, .online-dot, .typing-dot, .pop { animation: none !important; }
+  }
+
+  /* ---------- login ---------- */
+  .login-head { text-align: center; margin-bottom: 32px; }
+  .login-head .big-heart { font-size: 48px; margin-bottom: 16px; }
+  .login-head h1 { margin: 0; font-size: clamp(34px, 8vw, 46px); line-height: 1.5; font-weight: 700; }
+  .login-head .sub { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
+  .login-head .sub-en { margin: 2px 0 0; font-size: 12px; color: rgba(255,255,255,0.3); }
+  .login-card { width: 100%; max-width: 384px; border-radius: 24px; padding: 24px; }
+  .who-label { margin: 0 0 12px; text-align: center; font-size: 14px; color: var(--muted); }
+  .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(255,255,255,0.05); border-radius: 16px; padding: 4px; margin-bottom: 20px; }
+  .who-btn { border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; }
+  .who-btn.active { background: rgba(255,255,255,0.15); color: var(--gold); box-shadow: inset 0 2px 6px rgba(0,0,0,.3); }
+  .field-label { display: block; font-size: 14px; color: var(--muted); }
+  .pw-input {
+    margin-top: 4px; width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.3); padding: 14px 16px; font-size: 18px; direction: ltr;
+  }
+  .pw-input::placeholder { color: rgba(255,255,255,0.25); }
+  .login-error { margin: 12px 0 0; border-radius: 12px; background: rgba(226,70,122,0.15); padding: 8px 12px; text-align: center; font-size: 14px; color: var(--rose-soft); }
+  .setup-note { margin: 12px 0 0; border-radius: 12px; background: rgba(239,199,124,0.12); padding: 8px 12px; text-align: center; font-size: 13px; color: var(--gold); }
+  .btn-love {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--peach) 100%);
+    color: #2a0716;
+    box-shadow: 0 10px 30px rgba(226, 70, 122, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  .btn-love:hover { filter: brightness(1.06); }
+  .btn-love:active { transform: scale(0.97); }
+  .btn-love:disabled { opacity: 0.6; box-shadow: none; cursor: default; }
+  .login-submit { margin-top: 20px; width: 100%; border-radius: 16px; padding: 14px; font-size: 18px; font-weight: 700; }
+
+  /* ---------- loading ---------- */
+  .loading-heart { font-size: 60px; }
+  .loading-title { margin: 16px 0 0; font-size: 24px; }
+  .loading-sub { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* ---------- chat ---------- */
+  #chat { position: relative; display: flex; height: 100dvh; flex-direction: column; }
+  .chat-header {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; padding-top: calc(env(safe-area-inset-top) + 12px);
+  }
+  .avatar {
+    display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px;
+    background: linear-gradient(135deg, var(--rose), var(--lilac)); font-size: 20px;
+    box-shadow: 0 10px 20px rgba(90, 10, 40, 0.4);
+  }
+  .chat-title-wrap { min-width: 0; flex: 1; }
+  .chat-title { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-sub { margin: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-sub .name { color: var(--gold); }
+  .chat-sub .dotsep { margin: 0 6px; color: rgba(255,255,255,0.3); }
+  .chat-sub .st-online { color: var(--mint); } .chat-sub .st-online .online-dot { margin-inline-end: 6px; vertical-align: baseline; }
+  .chat-sub .st-typing { color: var(--lilac); }
+  .chat-sub .st-off { color: var(--muted); }
+  .chat-sub .st-warn { color: var(--peach); }
+  .chat-sub .st-err { color: var(--rose-soft); }
+  .icon-btn { border-radius: 999px; padding: 10px; color: var(--muted); transition: background .15s, color .15s; display: grid; place-items: center; }
+  .icon-btn:hover { background: rgba(255,255,255,0.1); color: var(--ink); }
+
+  .toast {
+    pointer-events: none; position: absolute; left: 50%; top: 96px; z-index: 30; transform: translateX(-50%);
+    border-radius: 999px; background: linear-gradient(270deg, var(--rose), var(--lilac));
+    padding: 8px 20px; font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,0.4); white-space: nowrap;
+  }
+  .err-toast {
+    position: absolute; left: 50%; top: 96px; z-index: 30; transform: translateX(-50%); cursor: pointer;
+    border-radius: 16px; background: var(--night-2); padding: 8px 16px; font-size: 14px; color: var(--rose-soft);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4); border: 1px solid rgba(226,70,122,0.4); max-width: 90%; text-align: center;
+  }
+
+  #msgList { position: relative; z-index: 10; flex: 1; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+  .empty-state { flex: 1; display: grid; place-items: center; text-align: center; }
+  .empty-state .icon { font-size: 48px; }
+  .empty-state p { margin: 12px 0 0; color: var(--muted); }
+
+  .day-sep {
+    position: sticky; top: 4px; z-index: 10; margin: 0 auto; width: fit-content;
+    border-radius: 999px; background: rgba(0,0,0,0.4); padding: 4px 12px; font-size: 11px; color: var(--gold);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+
+  .msg-row { display: flex; }
+  .msg-row.mine { justify-content: flex-start; }
+  .msg-row.theirs { justify-content: flex-end; }
+  .bubble { position: relative; max-width: 82%; padding: 10px 14px; }
+  @media (min-width: 640px) { .bubble { max-width: 65%; } }
+  .bubble.me {
+    background: linear-gradient(135deg, var(--velvet) 0%, var(--rose) 100%);
+    box-shadow: 0 8px 24px rgba(226, 70, 122, 0.28);
+    border-radius: 22px 22px 6px 22px;
+  }
+  .bubble.her {
+    background: linear-gradient(135deg, rgba(181, 140, 255, 0.22), rgba(255, 255, 255, 0.06));
+    border: 1px solid rgba(181, 140, 255, 0.28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    border-radius: 22px 22px 22px 6px;
+  }
+  .bubble.failed { opacity: 0.7; box-shadow: 0 0 0 1px var(--rose-soft); }
+  .bubble .text { margin: 0; white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word; font-size: 15.5px; line-height: 1.6; }
+  .bubble img.photo { margin-bottom: 6px; max-height: 320px; width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 16px; object-fit: cover; display: block; }
+  .bubble .meta { margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  .bubble.me .meta { color: rgba(255,255,255,0.7); }
+  .bubble.her .meta { color: var(--muted); }
+  .meta .ticks.read { color: var(--mint); }
+  .meta .retry-btn { color: var(--rose-soft); text-decoration: underline; font-size: 11px; }
+  .heart-btn {
+    position: absolute; bottom: -12px; display: grid; place-items: center; width: 24px; height: 24px;
+    border-radius: 999px; background: var(--night-2); font-size: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: opacity .15s, transform .15s; opacity: 0;
+  }
+  .bubble.me .heart-btn { left: 8px; } .bubble.her .heart-btn { right: 8px; }
+  .bubble:hover .heart-btn, .heart-btn:focus { opacity: 0.8; }
+  .heart-btn.hearted { opacity: 1; transform: scale(1.1); }
+
+  .typing-row { display: flex; justify-content: flex-end; }
+  .typing-bubble { display: flex; align-items: center; gap: 4px; padding: 12px 16px; }
+
+  .unread-jump {
+    position: absolute; bottom: 96px; left: 50%; z-index: 30; transform: translateX(-50%);
+    border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700;
+  }
+
+  .zoom-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(0,0,0,0.9); padding: 12px; cursor: zoom-out; }
+  .zoom-overlay img { max-height: 100%; max-width: 100%; border-radius: 12px; }
+
+  /* ---------- composer ---------- */
+  .composer { position: sticky; bottom: 0; z-index: 20; padding-bottom: env(safe-area-inset-bottom); }
+  .emoji-grid {
+    margin: 0 12px 8px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+    border-radius: 16px; padding: 8px;
+  }
+  @media (min-width: 640px) { .emoji-grid { grid-template-columns: repeat(10, 1fr); } }
+  .emoji-grid button { border-radius: 12px; padding: 6px 0; font-size: 24px; transition: background .15s, transform .1s; }
+  .emoji-grid button:hover { background: rgba(255,255,255,0.1); }
+  .emoji-grid button:active { transform: scale(0.9); }
+  .composer-row { display: flex; align-items: flex-end; gap: 8px; padding: 8px 12px; }
+  .round-btn { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; font-size: 20px; transition: background .15s; }
+  .round-btn:hover { background: rgba(255,255,255,0.1); }
+  .round-btn.on { background: rgba(255,255,255,0.1); }
+  .round-btn:disabled { opacity: 0.5; }
+  .round-btn.photo { color: var(--muted); }
+  #ta {
+    max-height: 140px; min-height: 44px; flex: 1; resize: none; border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);
+    padding: 10px 16px; font-size: 16px; line-height: 1.6;
+  }
+  #ta::placeholder { color: rgba(255,255,255,0.3); }
+  .send-btn { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; }
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <!-- ======== loading ======== -->
+  <div class="screen" id="loadingScreen">
+    <div style="text-align:center">
+      <div class="beat loading-heart">❤️</div>
+      <p class="font-display glow-title loading-title">حبيبتي هدووووشه</p>
+      <p class="loading-sub" id="loadingText">نجهّز مكاننا الصغير…</p>
+    </div>
+  </div>
+
+  <!-- ======== login ======== -->
+  <div class="screen" id="loginScreen" hidden>
+    <div class="login-head">
+      <span class="beat big-heart" aria-hidden="true">❤️</span>
+      <h1 class="font-display glow-title">حبيبتي هدووووشه ❤️</h1>
+      <p class="sub">مكاننا الصغير، لنا نحن الاثنين فقط.</p>
+      <p class="sub-en">Our little place, just for us.</p>
+    </div>
+    <div class="glass login-card pop">
+      <p class="who-label">مين داخل؟</p>
+      <div class="who-grid">
+        <button type="button" class="who-btn" data-who="hadousha" id="whoHadousha">هدوووشه ❤️</button>
+        <button type="button" class="who-btn" data-who="ezz" id="whoEzz">عز ❤️</button>
+      </div>
+      <label class="field-label" for="pw">كلمة المرور</label>
+      <input id="pw" type="password" autocomplete="current-password" class="pw-input" placeholder="••••••••">
+      <p class="setup-note" id="setupNote" hidden>أول مرة هنا ✨ اختر كلمة مرور مشتركة بينكما — نفسها التي سيدخل بها كلاكما.</p>
+      <p class="login-error" id="loginError" role="alert" hidden></p>
+      <button type="button" class="btn-love login-submit" id="loginBtn">دخول ❤️</button>
+    </div>
+  </div>
+
+  <!-- ======== chat ======== -->
+  <div id="chat" hidden>
+    <header class="glass chat-header">
+      <div class="avatar" id="avatar">🌸</div>
+      <div class="chat-title-wrap">
+        <h1 class="font-display chat-title">حبيبتي هدووووشه ❤️</h1>
+        <p class="chat-sub"><span class="name" id="partnerName"></span><span class="dotsep">·</span><span id="statusText" class="st-off"></span></p>
+      </div>
+      <button class="icon-btn" id="logoutBtn" title="خروج" aria-label="تسجيل الخروج">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </header>
+
+    <div class="toast pop" id="welcomeToast" hidden>أهلًا بك في مكاننا الصغير ❤️</div>
+    <div class="err-toast" id="errToast" hidden></div>
+
+    <div class="scroll-soft" id="msgList"></div>
+
+    <button class="btn-love unread-jump" id="unreadJump" hidden></button>
+
+    <div class="glass composer">
+      <div class="glass emoji-grid pop" id="emojiGrid" hidden></div>
+      <div class="composer-row">
+        <button type="button" class="round-btn" id="emojiBtn" aria-label="إيموجي">😊</button>
+        <textarea id="ta" rows="1" placeholder="اكتب رسالة ❤️" enterkeyhint="send" class="scroll-soft"></textarea>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <button type="button" class="round-btn photo" id="photoBtn" aria-label="إرسال صورة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </button>
+        <button type="button" class="btn-love send-btn" id="sendBtn" aria-label="إرسال" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="zoom-overlay" id="zoomOverlay" hidden><img id="zoomImg" alt="صورة"></div>
+</div>
+
+<script>
+"use strict";
+/* حبيبتي هدووووشه ❤️ — نسخة مستضافة على claude.ai
+   الرسائل والقلوب وإيصالات القراءة في قاعدة بيانات مشتركة فورية (db)،
+   والحضور و"يكتب الآن" عبر غرفة اللحظة (room presence). */
+
+const NAMES = { ezz: "عز ❤️", hadousha: "هدوووشه ❤️" };
+const other = (w) => (w === "ezz" ? "hadousha" : "ezz");
+const AR = "ar-EG";
+const $ = (id) => document.getElementById(id);
+
+/* ---------- floating hearts ---------- */
+(function hearts() {
+  const COLORS = ["#e2467a", "#ff8fb1", "#ffb98a", "#b58cff", "#efc77c"];
+  const wrap = $("hearts");
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement("span");
+    s.className = "heart";
+    s.textContent = "❤";
+    s.style.left = ((i * 37 + 11) % 100) + "%";
+    s.style.fontSize = (10 + ((i * 7) % 14)) + "px";
+    s.style.animationDuration = (14 + ((i * 5) % 12)) + "s";
+    s.style.animationDelay = -((i * 3) % 14) + "s";
+    s.style.color = COLORS[i % COLORS.length];
+    wrap.appendChild(s);
+  }
+})();
+
+/* ---------- formatting ---------- */
+const fmtTime = (iso) => new Date(iso).toLocaleTimeString(AR, { hour: "numeric", minute: "2-digit" });
+function fmtDay(iso) {
+  const d = new Date(iso), now = new Date();
+  const same = (a, b) => a.toDateString() === b.toDateString();
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (same(d, now)) return "اليوم";
+  if (same(d, y)) return "أمس";
+  return d.toLocaleDateString(AR, { weekday: "long", day: "numeric", month: "long" });
+}
+function fmtAgo(d) {
+  const m = Math.round((Date.now() - d.getTime()) / 60000);
+  if (m < 1) return "آخر ظهور قبل لحظات";
+  if (m < 60) return `آخر ظهور منذ ${m} دقيقة`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `آخر ظهور منذ ${h} ساعة`;
+  return `آخر ظهور ${fmtDay(d.toISOString())}`;
+}
+
+/* ---------- state ---------- */
+let db = null, room = null;
+let who = null;                 // "ezz" | "hadousha"
+let messages = [];              // merged, sorted asc by created_at
+let older = new Map();          // id -> data (loaded via pagination)
+let live = new Map();           // id -> data (from live subscription)
+let failed = new Map();         // tempId -> {content, type, image, created_at}
+let hasMore = false;
+let partnerReadAt = null;       // ISO — partner's last-read time
+let partnerOnline = false, partnerTyping = false, lastSeen = null;
+let connected = false;
+let atBottom = true, unread = 0;
+let typingHideTimer = null, myTypingTimer = null, lastTypingSent = 0;
+let welcomePending = false;
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hadousha:" + text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ---------- boot ---------- */
+init();
+async function init() {
+  db = await claude.use("db");
+  if (!db) {
+    $("loadingText").textContent = "هذه الصفحة تعمل فقط من رابط claude.ai بعد تسجيل الدخول ❤️";
+    return;
+  }
+  room = await claude.use("room"); // optional: presence + typing light up when it resolves
+
+  const saved = store.get("hadousha_who");
+  if (saved === "ezz" || saved === "hadousha") {
+    enterChat(saved, false);
+  } else {
+    showLogin();
+  }
+}
+
+/* ---------- login ---------- */
+let pickedWho = "hadousha";
+function showLogin() {
+  $("loadingScreen").hidden = true;
+  $("loginScreen").hidden = false;
+  paintWho();
+  // First run: no shared password yet → setup mode
+  db.doc("state/config").get().then((snap) => {
+    if (!snap.exists) $("setupNote").hidden = false;
+  }).catch(() => {});
+}
+function paintWho() {
+  $("whoHadousha").classList.toggle("active", pickedWho === "hadousha");
+  $("whoEzz").classList.toggle("active", pickedWho === "ezz");
+}
+$("whoHadousha").onclick = () => { pickedWho = "hadousha"; paintWho(); };
+$("whoEzz").onclick = () => { pickedWho = "ezz"; paintWho(); };
+$("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") doLogin(); });
+$("loginBtn").onclick = doLogin;
+
+async function doLogin() {
+  const pw = $("pw").value;
+  const errEl = $("loginError");
+  errEl.hidden = true;
+  if (!pw.trim()) { errEl.textContent = "اكتب كلمة المرور ❤️"; errEl.hidden = false; return; }
+  const btn = $("loginBtn");
+  btn.disabled = true; btn.textContent = "لحظة…";
+  try {
+    const hash = await sha256(pw);
+    const cfgRef = db.doc("state/config");
+    const snap = await cfgRef.get();
+    if (!snap.exists) {
+      await cfgRef.set({ pwHash: hash, createdBy: pickedWho, createdAt: new Date().toISOString() });
+    } else if (snap.data().pwHash !== hash) {
+      errEl.textContent = "كلمة المرور غير صحيحة… جرّب تاني ❤️"; errEl.hidden = false;
+      return;
+    }
+    store.set("hadousha_who", pickedWho);
+    welcomePending = true;
+    $("loginScreen").hidden = true;
+    enterChat(pickedWho, true);
+  } catch {
+    errEl.textContent = "يبدو أن الاتصال انقطع… جرّب تاني ❤️"; errEl.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "دخول ❤️";
+  }
+}
+
+/* ---------- chat ---------- */
+function enterChat(w, fresh) {
+  who = w;
+  $("loadingScreen").hidden = true;
+  $("loginScreen").hidden = true;
+  $("chat").hidden = false;
+
+  const partnerIsHer = other(who) === "hadousha";
+  $("partnerName").textContent = NAMES[other(who)];
+  $("avatar").textContent = partnerIsHer ? "🌸" : "🌙";
+  renderStatus();
+
+  if (fresh || welcomePending) {
+    welcomePending = false;
+    const t = $("welcomeToast");
+    t.hidden = false;
+    setTimeout(() => { t.hidden = true; }, 3200);
+  }
+
+  subscribeMessages();
+  subscribeReads();
+  joinRoom();
+  markRead();
+}
+
+function subscribeMessages() {
+  db.collection("messages").orderBy("created_at", "desc").limit(120).onSnapshot(
+    (snap) => {
+      connected = true;
+      const prevLen = messages.length;
+      live = new Map();
+      snap.docs.forEach((d) => live.set(d.id, d.data()));
+      hasMore = hasMore || snap.size >= 120;
+      rebuild(prevLen);
+      const last = messages[messages.length - 1];
+      if (last && last.sender !== who) { hideTyping(); markRead(); }
+      renderStatus();
+    },
+    (e) => {
+      connected = false;
+      showErr(e && e.code === "quota_exceeded"
+        ? "امتلأ صندوق رسائلنا! احذفا بعض الرسائل القديمة ❤️"
+        : "يبدو أن الاتصال انقطع… نحاول نرجعك ❤️");
+      renderStatus();
+    }
+  );
+}
+
+function subscribeReads() {
+  db.doc("reads/" + other(who)).onSnapshot((snap) => {
+    if (snap.exists) {
+      partnerReadAt = snap.data().at || null;
+      renderList();
+    }
+  });
+}
+
+function markRead() {
+  if (document.visibilityState !== "visible" || !who) return;
+  db.doc("reads/" + who).set({ at: new Date().toISOString() }).catch(() => {});
+}
+
+/* ---------- room: presence & typing ---------- */
+function joinRoom() {
+  if (!room) return;
+  room.presence({ who, typing: false, at: Date.now() }).catch(() => {});
+  room.onPeers((change) => {
+    const partner = change.peers.find((p) => !p.isMe && p.kind === "viewer" && p.presence && p.presence.who === other(who));
+    const wasOnline = partnerOnline;
+    partnerOnline = !!partner;
+    if (wasOnline && !partnerOnline) lastSeen = new Date();
+    if (partner && partner.presence.typing) {
+      partnerTyping = true;
+      if (typingHideTimer) clearTimeout(typingHideTimer);
+      typingHideTimer = setTimeout(hideTyping, 3500);
+    } else {
+      partnerTyping = false;
+    }
+    renderStatus();
+    renderTypingRow();
+  });
+  room.onConnection(() => renderStatus());
+}
+function hideTyping() { partnerTyping = false; renderStatus(); renderTypingRow(); }
+
+function sendTyping() {
+  if (!room) return;
+  const now = Date.now();
+  if (now - lastTypingSent > 1500) {
+    lastTypingSent = now;
+    room.presence({ typing: true, at: now }).catch(() => {});
+  }
+  if (myTypingTimer) clearTimeout(myTypingTimer);
+  myTypingTimer = setTimeout(() => room.presence({ typing: false }).catch(() => {}), 2500);
+}
+
+/* ---------- rendering ---------- */
+function renderStatus() {
+  const el = $("statusText");
+  const her = other(who) === "hadousha";
+  if (!connected && messages.length === 0) { el.className = "st-warn"; el.textContent = "نجهّز مكاننا الصغير…"; return; }
+  if (partnerTyping) { el.className = "st-typing"; el.textContent = her ? "تكتب الآن…" : "يكتب الآن…"; return; }
+  if (partnerOnline) { el.className = "st-online"; el.innerHTML = '<i class="online-dot"></i>' + (her ? "متصلة الآن" : "متصل الآن"); return; }
+  el.className = "st-off";
+  el.textContent = lastSeen ? fmtAgo(lastSeen) : (her ? "غير متصلة الآن" : "غير متصل الآن");
+}
+
+function rebuild(prevLen, opts) {
+  const all = new Map(older);
+  live.forEach((v, k) => all.set(k, v));
+  messages = Array.from(all, ([id, m]) => ({ id, ...m }))
+    .sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0));
+  renderList();
+  const grew = messages.length > prevLen && !(opts && opts.silent);
+  if (grew) {
+    const last = messages[messages.length - 1];
+    if (atBottom || (last && last.sender === who)) {
+      scrollBottom(prevLen < 5 ? "auto" : "smooth");
+      unread = 0;
+    } else if (last && last.sender !== who) {
+      unread += messages.length - prevLen;
+    }
+    renderUnread();
+  }
+}
+
+function renderList() {
+  const list = $("msgList");
+  const keepScroll = !atBottom ? list.scrollTop : null;
+  const frag = document.createDocumentFragment();
+
+  const items = messages.concat(Array.from(failed, ([id, m]) => ({ id, ...m, failed: true })));
+  if (items.length === 0) {
+    const d = document.createElement("div");
+    d.className = "empty-state";
+    d.innerHTML = '<div><div class="icon">💌</div><p>لسه ما بدأنا نحكي هنا… اكتب أول شيء ❤️</p></div>';
+    frag.appendChild(d);
+  }
+
+  let lastDay = "";
+  for (const m of items) {
+    const day = fmtDay(m.created_at);
+    if (day !== lastDay) {
+      lastDay = day;
+      const sep = document.createElement("div");
+      sep.className = "day-sep";
+      sep.textContent = day;
+      frag.appendChild(sep);
+    }
+    frag.appendChild(bubbleEl(m));
+  }
+  list.replaceChildren(frag);
+  renderTypingRow();
+  if (keepScroll !== null) list.scrollTop = keepScroll;
+  else scrollBottom("auto");
+}
+
+function bubbleEl(m) {
+  const mine = m.sender === who;
+  const row = document.createElement("div");
+  row.className = "msg-row " + (mine ? "mine" : "theirs");
+  const b = document.createElement("div");
+  b.className = "bubble pop " + (mine ? "me" : "her") + (m.failed ? " failed" : "");
+
+  if (m.type === "image" && m.image) {
+    const img = document.createElement("img");
+    img.className = "photo";
+    img.src = m.image;
+    img.alt = "صورة";
+    img.loading = "lazy";
+    img.onclick = () => { $("zoomImg").src = m.image; $("zoomOverlay").hidden = false; };
+    b.appendChild(img);
+  }
+  if (!(m.type === "image" && m.content === "📷")) {
+    const p = document.createElement("p");
+    p.className = "text";
+    p.textContent = m.content;
+    b.appendChild(p);
+  }
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const t = document.createElement("span");
+  t.textContent = fmtTime(m.created_at);
+  meta.appendChild(t);
+  if (mine && !m.failed) {
+    const read = partnerReadAt && partnerReadAt >= m.created_at;
+    const ticks = document.createElement("span");
+    ticks.className = "ticks" + (read ? " read" : "");
+    ticks.textContent = read ? "✓✓" : "✓";
+    ticks.title = read ? "تمت القراءة" : "تم الإرسال";
+    meta.appendChild(ticks);
+  }
+  if (m.failed) {
+    const r = document.createElement("button");
+    r.className = "retry-btn";
+    r.textContent = "فشل الإرسال · أعد المحاولة";
+    r.onclick = () => { failed.delete(m.id); send(m.content, m.image ? { image: m.image } : null); renderList(); };
+    meta.appendChild(r);
+  }
+  b.appendChild(meta);
+
+  if (!m.failed) {
+    const h = document.createElement("button");
+    h.className = "heart-btn" + (m.hearted ? " hearted" : "");
+    h.setAttribute("aria-label", "قلب");
+    h.textContent = m.hearted ? "❤️" : "🤍";
+    h.onclick = () => toggleHeart(m);
+    b.appendChild(h);
+    b.ondblclick = () => toggleHeart(m);
+  }
+  row.appendChild(b);
+  return row;
+}
+
+function renderTypingRow() {
+  let el = $("typingRow");
+  if (partnerTyping) {
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "typingRow";
+      el.className = "typing-row";
+      el.innerHTML = '<div class="glass typing-bubble bubble her"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
+      $("msgList").appendChild(el);
+      if (atBottom) scrollBottom("smooth");
+    }
+  } else if (el) el.remove();
+}
+
+function renderUnread() {
+  const btn = $("unreadJump");
+  if (unread > 0 && !atBottom) {
+    const her = other(who) === "hadousha";
+    btn.textContent = `${unread} رسالة جديدة ${her ? "منها" : "منه"} ↓`;
+    btn.hidden = false;
+  } else btn.hidden = true;
+}
+
+function scrollBottom(behavior) {
+  const list = $("msgList");
+  requestAnimationFrame(() => list.scrollTo({ top: list.scrollHeight, behavior }));
+}
+
+$("unreadJump").onclick = () => { scrollBottom("smooth"); unread = 0; renderUnread(); };
+$("zoomOverlay").onclick = () => { $("zoomOverlay").hidden = true; };
+
+$("msgList").addEventListener("scroll", () => {
+  const el = $("msgList");
+  const near = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+  atBottom = near;
+  if (near) { unread = 0; renderUnread(); }
+  if (el.scrollTop < 40 && hasMore) loadOlder();
+});
+
+let loadingOlder = false;
+async function loadOlder() {
+  if (loadingOlder || messages.length === 0) return;
+  loadingOlder = true;
+  const el = $("msgList");
+  const h = el.scrollHeight;
+  try {
+    const first = messages[0];
+    const snap = await db.collection("messages")
+      .where("created_at", "<", first.created_at)
+      .orderBy("created_at", "desc").limit(60).get();
+    snap.docs.forEach((d) => older.set(d.id, d.data()));
+    hasMore = snap.size >= 60;
+    rebuild(messages.length, { silent: true });
+    requestAnimationFrame(() => { el.scrollTop = el.scrollHeight - h; });
+  } catch {} finally { loadingOlder = false; }
+}
+
+/* ---------- sending ---------- */
+const ta = $("ta");
+ta.addEventListener("input", () => {
+  ta.style.height = "auto";
+  ta.style.height = Math.min(ta.scrollHeight, 140) + "px";
+  $("sendBtn").disabled = !ta.value.trim();
+  sendTyping();
+});
+ta.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); }
+});
+$("sendBtn").onclick = submit;
+
+function submit() {
+  const t = ta.value.trim();
+  if (!t) return;
+  ta.value = ""; ta.style.height = "auto";
+  $("sendBtn").disabled = true;
+  $("emojiGrid").hidden = true;
+  send(t, null);
+  ta.focus();
+}
+
+async function send(content, imageOpt) {
+  const body = {
+    sender: who,
+    type: imageOpt ? "image" : "text",
+    content: content || "📷",
+    hearted: false,
+    created_at: new Date().toISOString(),
+  };
+  if (imageOpt) body.image = imageOpt.image;
+  const ref = db.collection("messages").doc();
+  if (room) room.presence({ typing: false }).catch(() => {});
+  try {
+    await ref.set(body); // own write appears instantly via the live subscription
+  } catch (e) {
+    failed.set("tmp-" + ref.id, body);
+    renderList();
+    showErr(e && e.code === "quota_exceeded"
+      ? "امتلأ صندوق رسائلنا! احذفا بعض الرسائل القديمة ❤️"
+      : "فشل الإرسال… جرّب تاني ❤️");
+  }
+}
+
+async function toggleHeart(m) {
+  if (m.failed) return;
+  const hearted = !m.hearted;
+  const inLive = live.get(m.id);
+  if (inLive) live.set(m.id, { ...inLive, hearted });
+  const inOlder = older.get(m.id);
+  if (inOlder) older.set(m.id, { ...inOlder, hearted });
+  rebuild(messages.length);
+  try { await db.doc("messages/" + m.id).update({ hearted }); }
+  catch {
+    if (inLive) live.set(m.id, { ...inLive, hearted: !hearted });
+    if (inOlder) older.set(m.id, { ...inOlder, hearted: !hearted });
+    rebuild(messages.length);
+  }
+}
+
+/* ---------- images ---------- */
+$("photoBtn").onclick = () => $("fileInput").click();
+$("fileInput").addEventListener("change", async (e) => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  const btn = $("photoBtn");
+  btn.disabled = true;
+  try {
+    const dataUrl = await compressImage(f);
+    await send("📷", { image: dataUrl });
+  } catch {
+    showErr("تعذّر إرسال الصورة… جرّب صورة أصغر ❤️");
+  } finally { btn.disabled = false; }
+});
+
+// Documents cap at 256 KiB, so shrink until the data URL fits comfortably.
+async function compressImage(file) {
+  const bitmap = await createImageBitmap(file);
+  let maxSide = 1100, quality = 0.78;
+  for (let i = 0; i < 6; i++) {
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const w = Math.max(1, Math.round(bitmap.width * scale));
+    const h = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, w, h);
+    const url = canvas.toDataURL("image/jpeg", quality);
+    if (url.length < 180000) return url;
+    maxSide *= 0.75; quality = Math.max(0.5, quality - 0.1);
+  }
+  throw new Error("too-big");
+}
+
+/* ---------- emoji ---------- */
+(function emoji() {
+  const EMOJIS = "❤️ 🥰 😘 😍 🤍 💕 💖 💘 💝 🌹 🌸 🌙 ✨ 🥺 😊 😂 🤭 😴 🤗 😢 😭 🙈 🙊 💋 🫶 😏 🤤 🥹 😇 🫠 💐 🍫 ☕ 🎁 🎶 😜 😉 🫂 🥂".split(" ");
+  const grid = $("emojiGrid");
+  for (const e of EMOJIS) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = e;
+    b.onclick = () => { ta.value += e; ta.dispatchEvent(new Event("input")); ta.focus(); };
+    grid.appendChild(b);
+  }
+  $("emojiBtn").onclick = () => {
+    grid.hidden = !grid.hidden;
+    $("emojiBtn").classList.toggle("on", !grid.hidden);
+  };
+})();
+
+/* ---------- errors / logout / visibility ---------- */
+let errTimer = null;
+function showErr(text) {
+  const el = $("errToast");
+  el.textContent = text;
+  el.hidden = false;
+  if (errTimer) clearTimeout(errTimer);
+  errTimer = setTimeout(() => { el.hidden = true; }, 5000);
+  el.onclick = () => { el.hidden = true; };
+}
+
+$("logoutBtn").onclick = () => {
+  store.del("hadousha_who");
+  if (room) room.presence({ typing: false, who: null }).catch(() => {});
+  location.reload();
+};
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") markRead();
+});
+</script>

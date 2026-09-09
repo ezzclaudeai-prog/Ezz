@@ -1,0 +1,12 @@
+{
+  "name": "حبيبتي هدووووشه ❤️",
+  "short_name": "هدووووشه ❤️",
+  "description": "مكاننا الصغير، لنا نحن الاثنين فقط.",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0f0716",
+  "theme_color": "#0f0716",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
